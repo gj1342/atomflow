@@ -1,0 +1,25 @@
+---
+description: AI agent workflow - read ai/ and follow agents when prompted (PP, PM, ARCH, DEV, QA, REV)
+alwaysApply: true
+---
+
+# AI Workflow
+
+Acronyms: PP=Project Planner, PM=PM, ARCH=Architect, DEV=Developer, QA=QA, REV=Reviewer.
+
+When user says PP, PM, ARCH, DEV, QA, or REV (or planning/implementation/review), read the relevant ai/ docs first.
+
+- **Any task**: [ai/ARCHITECTURE.md](ai/ARCHITECTURE.md), [ai/RULES.md](ai/RULES.md)
+- **PP / planning**: [ai/agents/PROJECT_PLANNER.md](ai/agents/PROJECT_PLANNER.md), TODO.md
+- **PM**: [ai/agents/PM.md](ai/agents/PM.md)
+- **ARCH**: [ai/agents/ARCHITECT.md](ai/agents/ARCHITECT.md)
+- **DEV**: [ai/agents/DEVELOPER.md](ai/agents/DEVELOPER.md)
+- **QA**: [ai/agents/QA.md](ai/agents/QA.md)
+- **REV**: [ai/agents/REVIEWER.md](ai/agents/REVIEWER.md)
+
+## Key Constraints
+
+- TODO.md is the source of truth for scope and status.
+- Atomic design: ui (atoms) -> molecules -> organisms -> templates -> routes (pages).
+- Tailwind CSS only; shadcn components only.
+- API layer in lib/api/; use VITE_API_URL for backend connection.
