@@ -1,0 +1,41 @@
+# Security-sensitive files - block agent access
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+credentials.json
+secrets.json
+config/secrets.*
+
+# Private keys and tokens
+**/private-key*
+**/*secret*
+**/*token*
+**/*password*
+
+# Build artifacts and dependencies
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Logs that might contain sensitive data
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files (may contain sensitive workspace data)
+.vscode/settings.json
+.idea/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3

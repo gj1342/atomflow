@@ -5,9 +5,9 @@ alwaysApply: true
 
 # AI Workflow
 
-Acronyms: PP=Project Planner, PM=PM, ARCH=Architect, DEV=Developer, QA=QA, REV=Reviewer.
+Acronyms: PP=Project Planner, PM=PM, ARCH=Architect, DEV=Developer, QA=QA, SEC=Security, REV=Reviewer.
 
-When user says PP, PM, ARCH, DEV, QA, or REV (or planning/implementation/review), read the relevant ai/ docs first.
+When user says PP, PM, ARCH, DEV, QA, SEC, or REV (or planning/implementation/security/review), read the relevant ai/ docs first.
 
 - **Any task**: [ai/ARCHITECTURE.md](ai/ARCHITECTURE.md), [ai/RULES.md](ai/RULES.md)
 - **PP / planning**: [ai/agents/PROJECT_PLANNER.md](ai/agents/PROJECT_PLANNER.md), TODO.md
@@ -15,6 +15,7 @@ When user says PP, PM, ARCH, DEV, QA, or REV (or planning/implementation/review)
 - **ARCH**: [ai/agents/ARCHITECT.md](ai/agents/ARCHITECT.md)
 - **DEV**: [ai/agents/DEVELOPER.md](ai/agents/DEVELOPER.md)
 - **QA**: [ai/agents/QA.md](ai/agents/QA.md)
+- **SEC**: [ai/agents/SECURITY.md](ai/agents/SECURITY.md)
 - **REV**: [ai/agents/REVIEWER.md](ai/agents/REVIEWER.md)
 
 ## Key Constraints

@@ -25,6 +25,20 @@ These rules define how agents operate in this codebase. They prioritize clarity,
 - No sensitive data in logs or client-side storage.
 - Error handling should be centralized when possible.
 
+## Security Rules
+
+- No sensitive data (passwords, tokens, API keys) in client-side code or logs.
+- All API calls must use the centralized client in lib/api/client.ts.
+- Environment variables only for secrets; never commit .env files.
+- Validate all user inputs; sanitize all outputs.
+- No use of eval(), Function(), or innerHTML with user-controlled data.
+- Authentication tokens handled securely (httpOnly cookies preferred).
+- HTTPS only in production.
+- Review all dependencies for vulnerabilities with npm audit.
+- Use .cursorignore to block agent access to sensitive files.
+- Terminal commands require explicit approval; avoid auto-approval.
+- All MCP and third-party integrations require approval.
+
 ## Frontend-Specific Rules
 
 - Tailwind CSS only. No custom CSS unless Tailwind cannot achieve the result.
@@ -38,6 +52,7 @@ These rules define how agents operate in this codebase. They prioritize clarity,
 
 - Requirements match TODO.md acceptance criteria.
 - Atomic design hierarchy respected (no circular or downward dependencies).
-- No security regressions (validation, data exposure).
+- No security regressions (validation, data exposure, XSS vulnerabilities).
+- Security agent approval for changes involving authentication, API calls, or sensitive data.
 - Docs updated if behavior changes.
 - Tests added or updated as needed and recorded in TODO.md.

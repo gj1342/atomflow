@@ -1,0 +1,87 @@
+---
+description: Security guidelines and practices for code changes - always apply security checks
+alwaysApply: true
+---
+
+# Security Rules
+
+Reference: https://cursor.com/docs/agent/security
+
+## Core Security Principles
+
+1. **No Sensitive Data Exposure**: Never commit passwords, tokens, API keys, or secrets to the codebase.
+2. **Input Validation**: Validate all user inputs before processing or sending to backend.
+3. **Output Sanitization**: Sanitize all outputs to prevent XSS attacks.
+4. **Centralized API Calls**: Use only the centralized API client in lib/api/client.ts.
+5. **Environment Variables**: Store all secrets in environment variables; never hardcode.
+
+## Data Protection
+
+- No sensitive data in localStorage or sessionStorage without encryption.
+- API keys and secrets must use environment variables only (VITE_* prefix for client access).
+- Validate inputs at API boundaries.
+- Sanitize HTML outputs; avoid dangerouslySetInnerHTML unless absolutely necessary and properly sanitized.
+
+## Network Security
+
+- All API calls through lib/api/client.ts.
+- No arbitrary network requests outside approved domains (GitHub, web search, direct links).
+- HTTPS only in production (enforce via VITE_API_URL configuration).
+- CORS must be explicitly configured on backend.
+
+## Authentication & Authorization
+
+- Authentication tokens handled securely (httpOnly cookies preferred over localStorage).
+- Never expose authentication logic or secrets in client-side code.
+- Implement session timeout and refresh mechanisms.
+- Authorization checks must occur on backend; client-side checks are for UX only.
+
+## Code Security
+
+- No use of eval(), Function(), or new Function().
+- No innerHTML with user-controlled data; use textContent or sanitized HTML only.
+- Review all dynamic imports; ensure trusted sources only.
+- Validate file uploads on backend before processing.
+
+## Dependency Management
+
+- Review new dependencies before adding; check npm audit and package reputation.
+- Keep dependencies updated; run npm audit regularly.
+- Avoid dependencies with excessive permissions or unclear maintainership.
+
+## Configuration Security
+
+- .env files must never be committed (use .env.example for templates).
+- Use .cursorignore to block agent access to sensitive files.
+- Workspace trust enabled for unknown repositories.
+
+## Terminal & Command Security
+
+- Review all shell commands before execution; never auto-approve.
+- Avoid commands that modify system configuration.
+- Never pipe user input directly into shell commands.
+
+## Third-Party Integration Security
+
+- All MCP connections require explicit approval.
+- Each third-party tool call requires individual approval.
+- Document all external service integrations and data access scope.
+
+## Security Review Process
+
+Before merging code that involves:
+- Authentication or authorization
+- API calls or network requests
+- User input handling
+- Sensitive data processing
+- Third-party integrations
+
+Trigger SEC agent review by invoking the Security agent guidelines in ai/agents/SECURITY.md.
+
+## Incident Response
+
+If a security vulnerability is discovered:
+1. Do not commit the vulnerability details to public repository.
+2. Document in a secure location.
+3. Follow responsible disclosure practices.
+4. Update RULES.md and SECURITY.md with lessons learned.

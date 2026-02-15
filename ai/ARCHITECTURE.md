@@ -68,11 +68,23 @@ This document captures system context, design constraints, and key decisions for
 - Tailwind CSS only; no custom CSS unless Tailwind cannot achieve it.
 - shadcn components only for UI primitives.
 - SOLID and DRY principles apply.
+- Security-first approach: validate inputs, sanitize outputs, protect secrets.
+
+## Security Considerations
+
+- All secrets in environment variables; .env files never committed.
+- Centralized API client for all network requests.
+- Input validation and output sanitization required.
+- Authentication tokens handled securely (httpOnly cookies preferred).
+- .cursorignore configured to protect sensitive files from agent access.
+- Security agent (SEC) review required for authentication, API, and sensitive data changes.
 
 ## Risks
 
 - API contract drift between frontend and backend.
 - Stale ARCHITECTURE.md or RULES.md may mislead AI or developers.
+- Security vulnerabilities from improper input validation or data exposure.
+- Dependency vulnerabilities requiring regular npm audit checks.
 
 ## Next Review
 
