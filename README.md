@@ -82,11 +82,11 @@ npm run typecheck
 
 ## AI Workflow
 
-This template includes a lightweight AI agent workflow for planning, implementation, and review. See [ai/README.md](ai/README.md) for the process overview, example prompts (PP, DEV, REV, etc.), and [ai/TODO.md](ai/TODO.md) for the task ledger.
+This template includes a lightweight AI agent workflow for planning, implementation, and review. See [ai/README.md](ai/README.md) for the process overview, example prompts (PP, DEV, SEC, REV, etc.), and [ai/TODO.md](ai/TODO.md) for the task ledger.
 
 ### Cursor Rules
 
-Rules in `.cursor/rules/` are project-level instructions Cursor loads automatically. The `ai-workflow.mdc` rule has `alwaysApply: true`, so it is included in every conversation. It maps acronyms (PP, PM, ARCH, DEV, QA, REV) to agent roles and tells the AI to read the corresponding `ai/` docs before responding. Example: prompt `DEV: implement 008` and the AI will read DEVELOPER.md and TODO.md, then implement task 008.
+Rules in `.cursor/rules/` are project-level instructions Cursor loads automatically. The `ai-workflow.mdc` rule has `alwaysApply: true`, so it is included in every conversation. It maps acronyms (PP, PM, ARCH, DEV, QA, SEC, REV) to agent roles and tells the AI to read the corresponding `ai/` docs before responding. Example: prompt `DEV: implement 008` and the AI will read DEVELOPER.md and TODO.md, then implement task 008.
 
 ## Styling
 

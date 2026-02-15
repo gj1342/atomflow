@@ -16,3 +16,4 @@
 ## Handoff
 
 - Provide test coverage notes to reviewer.
+- Flag security-sensitive changes (auth, API, sensitive data) for SEC review if not already done.

@@ -19,3 +19,4 @@
 ## Handoff
 
 - Provide files touched, risks, and verification steps to QA and reviewer.
+- Flag security-sensitive changes (auth, API, sensitive data) for SEC review.

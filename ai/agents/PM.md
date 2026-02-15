@@ -13,10 +13,11 @@ Infer assignee from task title and acceptance criteria. No need for the user to 
 - **DEV**: Implementation, build, create, add component/feature, refactor code.
 - **ARCH**: Design decisions, new modules, API contracts, data flow, architecture changes.
 - **QA**: Tests, coverage, validation, test evidence.
+- **SEC**: Security audit, authentication, API security, input validation, token handling, sensitive data.
 - **REV**: Review, validate, final pass before merge.
 - **PP**: Planning, break down feature, create subtasks.
 
-When unclear, prefer DEV for implementation-heavy tasks; ARCH for design-heavy; QA when acceptance criteria mention tests.
+When unclear, prefer DEV for implementation-heavy tasks; ARCH for design-heavy; QA when acceptance criteria mention tests; SEC when task involves auth, API, or sensitive data handling.
 
 ## Inputs
 

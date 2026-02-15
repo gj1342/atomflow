@@ -6,6 +6,7 @@ This file is the task ledger for AI agent work. All work should be represented h
 
 - Status: Backlog, In Progress, Blocked, Done
 - Priority: P0 (urgent), P1 (high), P2 (normal), P3 (low)
+- Owner: PP (Planner), PM, ARCH (Architect), DEV (Developer), QA, SEC (Security), REV (Reviewer)
 
 ## Backlog
 
